@@ -159,7 +159,7 @@ def handle(call):
         users[chat_id] = {"step": "name", "score": 0, "q_index": 0}
         bot.send_message(chat_id, "دز /start حتى نبدي"); return
     u = users[chat_id]
-    if data.startswith("sub_"):
+    if data.startswith("sub"):
         u["subject"] = data[4:]
         m = InlineKeyboardMarkup(row_width=2)
         for i, ch in enumerate(SUBJECTS[u["subject"]]["chapters"]):
