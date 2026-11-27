@@ -150,7 +150,7 @@ def get_info(message):
         bot.send_message(message.chat.id, "محافظتك؟")
     elif u["step"] == "gov":
         u["gov"] = message.text; u["step"] = "done"
-        bot.send_message(message.chat.id, f"تمام {u['name']} ✅\nمرحلتك: {u['stage']}\nمحافظتك: {u['gov']}", reply_markup=main_menu(u['stage']))
+        bot.send_message(message.chat.id, f"تمام {u['name']} ✅\nمرحلتك: {u['stage']}\nمحافظتك: {u['gov']}", reply_markup=main_menu()
 @bot.callback_query_handler(func=lambda call: True)
 def handle(call):
     chat_id = call.message.chat.id
