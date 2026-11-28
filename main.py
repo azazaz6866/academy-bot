@@ -167,12 +167,12 @@ def handle(call):
         bot.edit_message_text("اختر الصف 📚", call.message.chat.id, call.message.message_id, reply_markup=main_menu())
         return
     if data.startswith("sub"):
-    u["subject"] = data[4:]
-    m = InlineKeyboardMarkup(row_width=2)
-    for i in range(GRADES[u["stage"]]["subjects"][u["subject"]]["chapters"]):
+        u["subject"] = data[4:]
+        m = InlineKeyboardMarkup(row_width=2)
+        for i in range(GRADES[u["stage"]]["subjects"][u["subject"]]["chapters"]):
         m.add(InlineKeyboardButton(f"الفصل {i+1}", callback_data=f"ch_{i}"))
-    m.add(InlineKeyboardButton("رجوع", callback_data="back_main"))
-    bot.edit_message_text(f"اختار الفصل - {GRADES[u['stage']]['subjects'][u['subject']]['name']}", call.message.chat.id, call.message.message_id, reply_markup=m)
+        m.add(InlineKeyboardButton("رجوع", callback_data="back_main"))
+        bot.edit_message_text(f"اختار الفصل - {GRADES[u['stage']]['subjects'][u['subject']]['name']}", call.message.chat.id, call.message.message_id, reply_markup=m)
         u["subject"]
 elif data.startswith("ch_"):
     u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
