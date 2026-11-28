@@ -174,10 +174,9 @@ def handle(call):
         m.add(InlineKeyboardButton("رجوع", callback_data="back_main"))
         bot.edit_message_text("اختر الفصل", chat_id, call.message.message_id, reply_markup=m)
         if data.startswith("ch_"):
-        u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
-        bot.delete_message(chat_id, call.message.message_id)
-        
-        bot.send_message(chat_id, "ابدأ التحدي")
+            u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
+            bot.delete_message(chat_id, call.message.message_id)
+            bot.send_message(chat_id, "ابدأ التحدي")
         show_question(chat_id)
     if data.startswith("ans_"):
         chosen_new = int(data[4:])
