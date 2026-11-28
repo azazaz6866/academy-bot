@@ -159,6 +159,14 @@ def handle(call):
         users[chat_id] = {"step": "name", "score": 0, "q_index": 0}
         bot.send_message(chat_id, "دز /start حتى نبدي"); return
     u = users[chat_id]
+    if data.startswith("stage_"):
+        stage = data[6:]
+        u["stage"] = stage
+        bot.edit_message_text("اختر المادة 📚", call.message.chat.id, call.message.message_id, reply_markup=subjects_menu(stage))
+        return
+    if data == "back_main":
+        bot.edit_message_text("اختر الصف 📚", call.message.chat.id, call.message.message_id, reply_markup=main_menu())
+        return
     if data.startswith("sub"):
         u["subject"] = data[4:]
         m = InlineKeyboardMarkup(row_width=2)
