@@ -168,20 +168,21 @@ def handle(call):
         bot.edit_message_text("اختر الصف 📚", call.message.chat.id, call.message.message_id, reply_markup=main_menu())
         return
     if data.startswith("sub"):
-        u["subject"] = data[4:]
-        m = InlineKeyboardMarkup(row_width=2)
-        for i, ch in enumerate(SUBJECTS[u["subject"]]["chapters"]):
-            m.add(InlineKeyboardButton(ch, callback_data=f"ch_{i}"))
-        m.add(InlineKeyboardButton("🔙 رجوع", callback_data="back_main"))
-        bot.edit_message_text(f"اختار الفصل - {SUBJECTS[u['subject']]['name']}", chat_id, call.message.message_id, reply_markup=m)
-    elif data.startswith("ch_"):
-        u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
-        bot.delete_message(chat_id, call.message.message_id)
-        bot.send_message(chat_id, f"بدأ التحدي! 🔥\n{SUBJECTS[u['subject']]['name']} - {SUBJECTS[u['subject']]['chapters'][u['chapter']]}\n20 سؤال - الدرجة من 100")
+    u["subject"] = data[4:]
+    m = InlineKeyboardMarkup(row_width=2)
+    for i in range(GRADES[u["stage"]]["subjects"][u["subject"]]["chapters"]):
+        m.add(InlineKeyboardButton(f"الفصل {i+1}", callback_data=f"ch_{i}"))
+    m.add(InlineKeyboardButton("رجوع", callback_data="back_main"))
+    bot.edit_message_text(f"اختار الفصل - {GRADES[u['stage']]['subjects'][u['subject']]['name']}", call.message.chat.id, call.message.message_id, reply_markup=m)
+        u["subject"]
+elif data.startswith("ch_"):
+    u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
+    bot.delete_message(chat_id, call.message.message_id)
+    bot.send_message(chat_id, f"ابدأ التحدي 🔥\n{GRADES[u['stage']]['subjects'][u['subject']]['name']} - الفصل {u['chapter']+1}")
         show_question(chat_id)
     elif data.startswith("ans_"):
         chosen_new = int(data[4:])
-        correct_old = QUESTIONS[f"{u['subject']}_{u['chapter']}"][u["q_index"]]["correct"]
+correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapter"]][u["q_index"]]["correct"]
         chosen_old = u["current_map"][chosen_new]
         if chosen_old == correct_old:
             u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
