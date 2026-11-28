@@ -170,7 +170,7 @@ def handle(call):
         u["subject"] = data[4:]
         m = InlineKeyboardMarkup(row_width=2)
         for i in range(GRADES[u["stage"]]["subjects"][u["subject"]]["chapters"]):
-        m.add(InlineKeyboardButton(f"الفصل {i+1}", callback_data=f"ch_{i}"))
+            m.add(InlineKeyboardButton(f"الفصل {i+1}", callback_data=f"ch_{i}"))
         m.add(InlineKeyboardButton("رجوع", callback_data="back_main"))
         bot.edit_message_text(f"اختار الفصل - {GRADES[u['stage']]['subjects'][u['subject']]['name']}", call.message.chat.id, call.message.message_id, reply_markup=m)
         u["subject"]
@@ -181,7 +181,7 @@ elif data.startswith("ch_"):
         show_question(chat_id)
     elif data.startswith("ans_"):
         chosen_new = int(data[4:])
-correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapter"]][u["q_index"]]["correct"]
+        correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapter"]][u["q_index"]]["correct"]
         chosen_old = u["current_map"][chosen_new]
         if chosen_old == correct_old:
             u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
