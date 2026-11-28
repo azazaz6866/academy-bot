@@ -200,7 +200,7 @@ def handle(call):
     elif data.startswith("cert_"):
         color = data[5:]
         path = make_certificate(u.get("name","طالب"), GRADES[u["stage"]]["subjects"][u["subject"]]["name"], u["score"], color)
-             with open(path, "rb") as f:
+        with open(path, "rb") as f:
                   bot.send_photo(chat_id, f, caption=f"مبروك {u['name']} 🎉\nدرجتك {u['score']} / 100")
                   os.remove(path)
                   bot.send_message(chat_id, "تبي تكمل تحدي ثاني؟ اختار مادة 👇", reply_markup=main_menu())
