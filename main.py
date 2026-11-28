@@ -115,8 +115,7 @@ def subjects_menu(stage):
 
 def show_question(chat_id):
     u = users[chat_id]
-    key = f"{u['subject']}_{u['chapter']}"
-    qs = QUESTIONS.get(key, [])
+qs = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapter"]]
     if not qs:
         bot.send_message(chat_id, "هاي المادة بعد ما بيها اسئلة، اختار مادة ثانية ❤️", reply_markup=subjects_menu(u['stage']))
         return
