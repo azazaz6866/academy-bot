@@ -200,7 +200,7 @@ correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapt
         bot.edit_message_text("اختار المادة 👇", chat_id, call.message.message_id, reply_markup=main_menu())
     elif data.startswith("cert_"):
         color = data[5:]
-        path = make_certificate(u.get("name","طالب"), SUBJECTS[u["subject"]]["name"], u["score"], color)
+path = make_certificate(u.get("name","طالب"), GRADES[u["stage"]]["subjects"][u["subject"]]["name"], u["score"], color)
         with open(path, "rb") as f:
             bot.send_photo(chat_id, f, caption=f"مبروك {u['name']} 🎉\nدرجتك {u['score']} / 100")
         os.remove(path)
@@ -208,7 +208,7 @@ correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapt
 
 def finish_challenge(chat_id):
     u = users[chat_id]; score = u["score"]
-    msg = f"🏁 انتهى التحدي!\n\nالطالب: {u.get('name','')}\nالمادة: {SUBJECTS[u['subject']]['name']}\nالفصل: {SUBJECTS[u['subject']]['chapters'][u['chapter']]}\nدرجتك: {score} / 100\n"
+    msg = f"🏆 انتهى التحدي\nالطالب: {u.get('name','')}\nالمادة: {GRADES[u['stage']]['subjects'][u['subject']]['name']}\nالفصل: {u['chapter']+1}"
     if score >= 90:
         msg += "\nممتاز! تستحق شهادة 🏆\nاختار لون الشهادة:"
         m = InlineKeyboardMarkup(row_width=2)
