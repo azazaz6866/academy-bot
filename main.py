@@ -173,12 +173,13 @@ def handle(call):
             m.add(InlineKeyboardButton(f"الفصل {i+1}", callback_data=f"ch_{i}"))
         m.add(InlineKeyboardButton("رجوع", callback_data="back_main"))
         bot.edit_message_text("اختر الفصل", chat_id, call.message.message_id, reply_markup=m)
-elif data.startswith("ch_"):
-    u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
-    bot.delete_message(chat_id, call.message.message_id)
-    bot.send_message(chat_id, f"ابدأ التحدي 🔥\n{GRADES[u['stage']]['subjects'][u['subject']]['name']} - الفصل {u['chapter']+1}")
+        elif data.startswith("ch_"):
+        u["chapter"] = int(data[3:]); u["q_index"] = 0; u["score"] = 0
+        bot.delete_message(chat_id, call.message.message_id)
+        bot.send_message(chat_id, f"ابدأ التحدي 🔥\n{GRADES[u['stage']]['subjects'][u['subject']]['name']} - الفصل {u['chapter']+1}")
         bot.send_message(chat_id, "ابدأ التحدي")
         show_question(chat_id)
+    elif data.startswith("ans_"):
         chosen_new = int(data[4:])
         correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapter"]][u["q_index"]]["correct"]
         chosen_old = u["current_map"][chosen_new]
