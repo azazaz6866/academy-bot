@@ -167,7 +167,7 @@ def handle(call):
         bot.edit_message_text("اختر الصف 📚", call.message.chat.id, call.message.message_id, reply_markup=main_menu())
         return
     if data.startswith("sub"):
-       u["subject"] = data[4:].lstrip("_")
+        u["subject"] = data[4:].lstrip("_")
         m = InlineKeyboardMarkup(row_width=2)
         for i in range(GRADES[u["stage"]]["subjects"][u["subject"]]["chapters"]):
             m.add(InlineKeyboardButton(f"الفصل {i+1}", callback_data=f"ch_{i}"))
