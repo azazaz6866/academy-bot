@@ -191,8 +191,8 @@ def handle(call):
     _qs = next((v for k, v in _subj_qs.items() if str(u["chapter"]) in k), [])
     correct_old = _qs[u["q_index"]]["answer"]
     chosen_old = u["current_map"][chosen_new]
-        if chosen_old == correct_old:
-            u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
+    if chosen_old == correct_old:
+        u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
         else:
             bot.answer_callback_query(call.id, "❌ خطأ")
         u["q_index"] += 1
