@@ -195,7 +195,7 @@ def handle(call):
        if _m and _m.group(1) == str(u["chapter"]).strip():
         _qs = _v
         break
-        correct = _qs[u["q_index"]]["answer"]
+        correct_old = _qs[u["q_index"]]["answer"]
         chosen_old = u["current_map"][chosen_new]
         if chosen_old == correct_old:
             u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
