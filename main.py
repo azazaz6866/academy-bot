@@ -187,7 +187,15 @@ def handle(call):
         show_question(chat_id)
     if data.startswith("ans_"):
         chosen_new = int(data[4:])
-        correct_old = GRADES[u["stage"]]["subjects"][u["subject"]]["questions"][u["chapter"]][u["q_index"]]["correct"]
+       _subj_qs = QUESTIONS.get(u["stage"], {}).get(GRADES[u["stage"]]["subjects"][u["subject"]]["name"], {})
+_qs = []
+for _k, _v in _subj_qs.items():
+    import re
+    _m = re.search(r"(\d+)", _k)
+    if _m and _m.group(1) == str(u["chapter"]).strip():
+        _qs = _v
+        break
+correct = _qs[u["q_index"]]["answer"]
         chosen_old = u["current_map"][chosen_new]
         if chosen_old == correct_old:
             u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
