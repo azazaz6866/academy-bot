@@ -192,9 +192,9 @@ def handle(call):
     correct_old = _qs[u["q_index"]]["answer"]
     chosen_old = u["current_map"][chosen_new]
     if chosen_old == correct_old:
-        u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")
-        else:
-            bot.answer_callback_query(call.id, "❌ خطأ")
+        u["score"] += 5; bot.answer_callback_query(call.id, "✅ صح! +5")\
+    else:
+        bot.answer_callback_query(call.id, "❌ خطأ")
         u["q_index"] += 1
         bot.delete_message(chat_id, call.message.message_id)
         show_question(chat_id)
