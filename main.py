@@ -215,22 +215,21 @@ if data.startswith("ans_"):
         u["q_index"] += 1
         bot.delete_message(chat_id, call.message.message_id)
         show_question(chat_id)
-    elif data == "next_q":
+        elif data == "next_q":
         u["q_index"] += 1
         bot.delete_message(chat_id, call.message.message_id)
         show_question(chat_id)
-    elif data == "finish":
+        elif data == "finish":
         finish_challenge(chat_id)
-    elif data == "back_main":
-        bot.edit_message_text("اختار المادة 👇", chat_id, call.message.message_id, reply_markup=main_menu())
-    elif data.startswith("cert_"):
+        elif data == "back_main":
+        bot.edit_message_text("اختر مادة 📚", chat_id, call.message.message_id, reply_markup=subjects_markup(u["stage"]))
+        elif data.startswith("cert_"):
         color = data[5:]
         path = make_certificate(u.get("name","طالب"), GRADES[u["stage"]]["subjects"][u["subject"]]["name"], u["score"], color)
         with open(path, "rb") as f:
-                  bot.send_photo(chat_id, f, caption=f"مبروك {u['name']} 🎉\nدرجتك {u['score']} / 100")
-                  os.remove(path)
-                  bot.send_message(chat_id, "تبي تكمل تحدي ثاني؟ اختار مادة 👇", reply_markup=main_menu())
-
+            bot.send_photo(chat_id, f, caption=f"شهادة {u['name']} 🏆")
+            os.remove(path)
+        bot.send_message(chat_id, "تبي تكمل تحدي ثاني؟ 🎯", reply_markup=main_markup())
 def finish_challenge(chat_id):
     u = users[chat_id]; score = u["score"]
     msg = f"🏆 انتهى التحدي\nالطالب: {u.get('name','')}\nالمادة: {GRADES[u['stage']]['subjects'][u['subject']]['name']}\nالفصل: {u['chapter']+1}"
