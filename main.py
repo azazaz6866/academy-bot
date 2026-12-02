@@ -138,6 +138,7 @@ def show_question(chat_id):
         if ch_num in k:
             qs = v
             break
+    qs = [normalize_q(x) for x in qs]
     if not qs:
         bot.send_message(chat_id, "هاي المادة بعد ما بيها اسئلة، اختار مادة ثانية ❤️", reply_markup=subjects_menu(u['stage']))
         return
