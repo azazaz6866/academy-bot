@@ -115,10 +115,14 @@ def subjects_menu(stage):
 
 def show_question(chat_id):
     u = users[chat_id]
-    subj_name = GRADES[u["stage"]]["subjects"][u["subject"]]["name"]
+   subj_name = GRADES[u["stage"]]["subjects"][u["subject"]]["name"]
     subj_qs = QUESTIONS.get(subj_name, {})
-    ch_key = next((k for k in subj_qs if k.startswith(f"الفصل {u['chapter']}")), None)
-    qs = subj_qs.get(ch_key, []) if ch_key else []
+    ch_num = str(u["chapter"]).strip()
+    qs = []
+    for k, v in subj_qs.items():
+        if ch_num in k:
+            qs = v
+            break
     if not qs:
         bot.send_message(chat_id, "هاي المادة بعد ما بيها اسئلة، اختار مادة ثانية ❤️", reply_markup=subjects_menu(u['stage']))
         return
