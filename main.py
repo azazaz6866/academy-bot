@@ -116,6 +116,7 @@ def subjects_menu(stage):
 def show_question(chat_id):
     u = users[chat_id]
     subj_name = GRADES[u["stage"]]["subjects"][u["subject"]]["name"]
+    print("DEBUG STAGE:", u["stage"], "SUBJ:", subj_name, "AVAILABLE:", list(QUESTIONS.get(u["stage"], {}).keys()))
     subj_qs = QUESTIONS.get(u["stage"], {}).get(subj_name, {})
     ch_num = str(u.get("chapter", "1")).strip()
     qs = []
