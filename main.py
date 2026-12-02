@@ -43,7 +43,7 @@ GRADES = {
         "bio": {"name": "الاحياء", "chapters": 6},
         "social": {"name": "الاجتماعيات", "chapters": 6},
     }},
-    "4th": {"name": "الرابع", "subjects": {
+    "4th": {"name": " الرابع علمي", "subjects": {
         "math": {"name": "الرياضيات", "chapters": 6},
         "arabic": {"name": "العربية", "chapters": 10},
         "english": {"name": "الانكليزية", "chapters": 7},
@@ -54,7 +54,7 @@ GRADES = {
         "computer": {"name": "الحاسوب", "chapters": 4},
         "baath": {"name": "جرائم حزب البعث البائد", "chapters": 5},
     }},
-    "5th": {"name": "الخامس اعدادي", "subjects": {
+    "5th": {"name": "الخامس علمي", "subjects": {
         "math": {"name": "الرياضيات", "chapters": 6},
         "arabic": {"name": "العربي", "chapters": 10},
         "english": {"name": "الانكليزي", "chapters": 8},
@@ -63,7 +63,7 @@ GRADES = {
         "bio": {"name": "الاحياء", "chapters": 6},
         "islamic": {"name": "الاسلامية", "chapters": 5},
     }},
-    "6th": {"name": "السادس اعدادي", "subjects": {
+    "6th": {"name": "السادس علمي", "subjects": {
         "math": {"name": "الرياضيات", "chapters": 6},
         "arabic": {"name": "العربي", "chapters": 10},
         "english": {"name": "الانكليزي", "chapters": 8},
