@@ -105,7 +105,21 @@ def main_menu():
         InlineKeyboardButton("السادس علمي", callback_data="stage_6th"),
     )
     return m
-
+def normalize_q(raw):
+    # صيغة القاموس القديمة
+    if isinstance(raw, dict):
+        return raw
+    # صيغة التوبل: (السؤال، الخيارات، الجواب) أو (الجواب، الخيارات)
+    if isinstance(raw, (list, tuple)):
+        if len(raw) == 3:
+            return {"q": str(raw[0]), "options": list(raw[1]), "answer": int(raw[2])}
+        if len(raw) == 2:
+            # إذا الأول رقم والثاني خيارات -> الجواب هو الأول
+            if str(raw[0]).strip().isdigit() and isinstance(raw[1], list):
+                return {"q": "اختر الإجابة الصحيحة:", "options": list(raw[1]), "answer": int(raw[0])}
+            # إذا الأول سؤال والثاني خيارات -> الجواب 0 مؤقتاً
+            return {"q": str(raw[0]), "options": list(raw[1]), "answer": 0}
+    return {"q": str(raw), "options": ["صح", "خطأ"], "answer": 0}
 def subjects_menu(stage):
     m = InlineKeyboardMarkup(row_width=2)
     for k, v in GRADES[stage]["subjects"].items():
