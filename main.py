@@ -205,6 +205,7 @@ def handle(call):
       chosen_new = int(data[4:])
     _subj_qs = QUESTIONS.get(u["stage"], {}).get(GRADES[u["stage"]]["subjects"][u["subject"]]["name"], {})
     _qs = next((v for k, v in _subj_qs.items() if str(u["chapter"]) in k), [])
+    _qs = [normalize_q(x) for x in _qs]
     correct_old = _qs[u["q_index"]]["answer"]
     chosen_old = u["current_map"][chosen_new]
     if chosen_old == correct_old:
