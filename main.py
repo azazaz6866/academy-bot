@@ -117,7 +117,7 @@ def show_question(chat_id):
     u = users[chat_id]
     subj_name = GRADES[u["stage"]]["subjects"][u["subject"]]["name"]
     subj_qs = QUESTIONS.get(u["stage"], {}).get(subj_name, {})
-    ch_num = str(u["chapter"]).strip()
+    ch_num = str(u.get("chapter", "1")).strip()
     qs = []
     for k, v in subj_qs.items():
         if ch_num in k:
