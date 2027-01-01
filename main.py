@@ -145,7 +145,6 @@ def make_certificate(name, subject, score, color_name, chat_id):
     name_font = ImageFont.truetype("font.ttf", 62)
     small_font = ImageFont.truetype("font.ttf", 40)
     color = (25, 45, 95)
-    
    d.text((800, 462), ar(name), font=name_font, fill=color, anchor="mm", direction="rtl", language="ar")
     d.text((1185, 642), ar(subject), font=small_font, fill=color, anchor="mm", direction="rtl", language="ar")
     d.text((840, 642), ar(score), font=small_font, fill=color, anchor="mm", direction="rtl", language="ar")
