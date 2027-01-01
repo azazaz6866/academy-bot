@@ -1,3 +1,4 @@
+import json
 from questions import QUESTIONS_REAL as QUESTIONS
 import telebot
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
@@ -114,6 +115,15 @@ def chapters_menu(stage, subject):
     return m
 
 users = {}
+try:
+    with open("all_users.json") as f:
+        all_users = set(json.load(f))
+except:
+    all_users = set()
+
+def save_users():
+    with open("all_users.json", "w") as f:
+        json.dump(list(all_users), f)
 COLORS = {"gold": (212,175,55), "blue": (30,100,200), "green": (20,160,80), "red": (200,30,50), "purple": (130,50,180)}
 
 def make_certificate(name, subject, score, color_name, chat_id):
@@ -171,11 +181,15 @@ def finish_challenge(chat_id):
         msg += "\nحاول مرة ثانية، تكدر توصل لـ 90 وتاخذ شهادة 💪"
         bot.send_message(chat_id, msg, reply_markup=main_menu())
 
+
 @bot.message_handler(commands=['start'])
 def start(message):
+    all_users.add(message.chat.id)
+    save_users()
     users[message.chat.id] = {"step": "name", "score": 0, "q_index": 0, "correct_count": 0}
     bot.send_message(message.chat.id, "اهلا بيك باكاديمية التحدي 🎓\n\nما هو اسمك الثلاثي؟")
 
+bot.send_message(message.chat.id, f"👋 مرحبا بك في أكاديمية التحدي\n👥 عدد مستخدمي البوت: {len(all_users)}\n\nما هو اسمك الثلاثي؟")
 @bot.message_handler(func=lambda m: m.chat.id in users and users[m.chat.id].get("step") in ["name", "stage_text", "gov"])
 def get_info(message):
     u = users[message.chat.id]
@@ -186,11 +200,11 @@ def get_info(message):
     elif u["step"] == "stage_text":
         u["stage_text"] = message.text
         u["step"] = "gov"
-        bot.send_message(message.chat.id, "محافظتك؟")
+        bot.send_message(message.chat.id, "المحافظة؟")
     elif u["step"] == "gov":
         u["gov"] = message.text
         u["step"] = "done"
-        bot.send_message(message.chat.id, f"تمام {u['name']} ✅\nمرحلتك: {u['stage_text']}\nمحافظتك: {u['gov']}\n\nاختر الصف 📚", reply_markup=main_menu())
+        bot.send_message(message.chat.id, f"تمام {u['name']} ✅\nالمرحلة؟: {u['stage_text']}\nالمحافظة: {u['gov']}\n\nاختر الصف 📚", reply_markup=main_menu())
 
 @bot.callback_query_handler(func=lambda call: True)
 def handle(call):
