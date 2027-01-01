@@ -181,7 +181,7 @@ def finish_challenge(chat_id):
         msg += "\nحاول مرة ثانية، تكدر توصل لـ 90 وتاخذ شهادة 💪"
         bot.send_message(chat_id, msg, reply_markup=main_menu())
 
-
+bot.send_message(message.chat.id, f"👋 مرحبا بك في أكاديمية التحدي\n👥 عدد مستخدمي البوت: {len(all_users)}\n\nما هو اسمك الثلاثي؟")
 @bot.message_handler(commands=['start'])
 def start(message):
     all_users.add(message.chat.id)
@@ -189,7 +189,6 @@ def start(message):
     users[message.chat.id] = {"step": "name", "score": 0, "q_index": 0, "correct_count": 0}
     bot.send_message(message.chat.id, "اهلا بيك باكاديمية التحدي 🎓\n\nما هو اسمك الثلاثي؟")
 
-bot.send_message(message.chat.id, f"👋 مرحبا بك في أكاديمية التحدي\n👥 عدد مستخدمي البوت: {len(all_users)}\n\nما هو اسمك الثلاثي؟")
 @bot.message_handler(func=lambda m: m.chat.id in users and users[m.chat.id].get("step") in ["name", "stage_text", "gov"])
 def get_info(message):
     u = users[message.chat.id]
