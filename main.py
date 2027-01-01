@@ -138,7 +138,7 @@ def make_certificate(name, subject, score, color_name, chat_id):
         )
 
     def ar(text):
-        return get_display(arabic_reshaper.reshape(str(text)))
+       return str(text) 
 
     img = Image.open("certificate.jpeg").convert("RGB")
     d = ImageDraw.Draw(img)
@@ -146,10 +146,9 @@ def make_certificate(name, subject, score, color_name, chat_id):
     small_font = ImageFont.truetype("font.ttf", 40)
     color = (25, 45, 95)
 
-    d.text((800, 520), ar(name), font=name_font, fill=color, anchor="mm")
-    d.text((1185, 698), ar(subject), font=small_font, fill=color, anchor="mm")
-    d.text((840, 698), ar(score), font=small_font, fill=color, anchor="mm")
-
+   d.text((800, 462), ar(name), font=name_font, fill=color, anchor="mm", direction="rtl", language="ar")
+    d.text((1185, 642), ar(subject), font=small_font, fill=color, anchor="mm", direction="rtl", language="ar")
+    d.text((840, 642), ar(score), font=small_font, fill=color, anchor="mm", direction="rtl", language="ar")
     path = f"cert_{chat_id}.jpg"
     img.save(path, quality=95)
     return path
