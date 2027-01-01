@@ -125,20 +125,33 @@ def save_users():
     with open("all_users.json", "w") as f:
         json.dump(list(all_users), f)
 COLORS = {"gold": (212,175,55), "blue": (30,100,200), "green": (20,160,80), "red": (200,30,50), "purple": (130,50,180)}
-
 def make_certificate(name, subject, score, color_name, chat_id):
-    color = COLORS.get(color_name, COLORS["gold"])
-    img = Image.new("RGB", (1000, 650), (255,255,255))
+    import os, urllib.request
+    from PIL import Image, ImageDraw, ImageFont
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+
+    if not os.path.exists("font.ttf"):
+        urllib.request.urlretrieve(
+            "https://cdn.jsdelivr.net/fontsource/fonts/amiri@latest/arabic-700-normal.ttf",
+            "font.ttf",
+        )
+
+    def ar(text):
+        return get_display(arabic_reshaper.reshape(str(text)))
+
+    img = Image.open("certificate.jpeg").convert("RGB")
     d = ImageDraw.Draw(img)
-    d.rectangle([20,20,980,630], outline=color, width=8)
-    d.rectangle([40,40,960,610], outline=color, width=2)
-    d.text((500, 90), "شهادة تفوق", fill=color, anchor="mm")
-    d.text((500, 200), f"الطالب: {name}", fill=(0,0,0), anchor="mm")
-    d.text((500, 300), f"المادة: {subject}", fill=(0,0,0), anchor="mm")
-    d.text((500, 400), f"الدرجة: {score} / 100", fill=color, anchor="mm")
-    d.text((500, 520), "ممتاز! استمر بالتفوق", fill=(100,100,100), anchor="mm")
-    path = f"cert_{chat_id}.png"
-    img.save(path)
+    name_font = ImageFont.truetype("font.ttf", 62)
+    small_font = ImageFont.truetype("font.ttf", 40)
+    color = (25, 45, 95)
+
+    d.text((800, 520), ar(name), font=name_font, fill=color, anchor="mm")
+    d.text((1185, 698), ar(subject), font=small_font, fill=color, anchor="mm")
+    d.text((840, 698), ar(score), font=small_font, fill=color, anchor="mm")
+
+    path = f"cert_{chat_id}.jpg"
+    img.save(path, quality=95)
     return path
 
 def show_question(chat_id):
